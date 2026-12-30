@@ -18,7 +18,7 @@ defmodule Y2026.Day2 do
     end
   end
 
-  def run_instructions([], from_position, total_distance) do
+  def run_instructions([], _from_position, total_distance) do
     total_distance
   end
 
@@ -29,14 +29,23 @@ defmodule Y2026.Day2 do
       run_instructions(tl(instruction), current_position, total_distance)
   end
 
-  def solveOne() do
-    color_values = colors()
-
+  def solveOne(file \\ "input.txt") do
     instruction =
-      Utils.read_file(2, "input.txt")
+      Utils.read_file(2, file)
       |> String.trim()
-      |> String.to_char_list()
+      |> String.to_charlist()
 
     run_instructions(instruction, 114, 0)
+  end
+
+  def solveTwo(file \\ "input.txt") do
+    color_values = colors()
+    instruction =
+      Utils.read_file(2, file)
+      |> String.trim()
+      |> String.to_charlist()
+      |> Enum
+
+    IO.puts(instruction)
   end
 end

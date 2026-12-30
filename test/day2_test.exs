@@ -13,6 +13,9 @@ defmodule Day2Test do
     assert Y2026.Day2.solveOne() == 3914
   end
 
+  test "solve part two" do
+    assert Y2026.Day2.solveTwo("test_pt.txt")
+  end
 
   test "calculate distance" do
     assert Y2026.Day2.calculate_distance(118, 98) == 5
