@@ -1,5 +1,8 @@
 defmodule UtilsTest do
   use ExUnit.Case
+
+  @moduletag :capture_log
+
   doctest Utils
 
   test "reads a file" do
